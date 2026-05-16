@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <title>Codex Image Gallery</title>
+  <script>
+    // GitHub Pages SPA fallback — see https://github.com/rafgraph/spa-github-pages
+    // 把 /<repo>/some/path 編碼成 /<repo>/?/some/path 後跳回 index.html
+    // 如果改 repo name，segmentCount 要對齊 (固定為 1：base 只佔一段)
+    var segmentCount = 1;
+    var l = window.location;
+    l.replace(
+      l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+      l.pathname.split('/').slice(0, 1 + segmentCount).join('/') + '/?/' +
+      l.pathname.slice(1).split('/').slice(segmentCount).join('/').replace(/&/g, '~and~') +
+      (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+      l.hash
+    );
+  </script>
+</head>
+<body></body>
+</html>
